@@ -12,6 +12,7 @@ class G29:
         try:
             self.device = hid.Device(VENDOR_ID, PRODUCT_ID)
         except hid.HIDException:
+            print("G29 not found")
             return False
         return True
     
