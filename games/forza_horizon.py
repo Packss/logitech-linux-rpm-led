@@ -32,3 +32,13 @@ class ForzaHorizon5:
         if max_rpm == 0 or current_rpm == 0:
             return 0
         return int((current_rpm / max_rpm) * 100)
+
+    def get_rpm_percent_from_packet(self, data: bytes, prev_value: int) -> int:
+        max_rpm, current_rpm = self.parse_rpm(data)
+        if max_rpm == 0 or current_rpm == 0:
+            return prev_value
+        return int((current_rpm / max_rpm) * 100)
+
+    # Project standard API (same as other games)
+    def get_rpm_percent(self, data: bytes, prev_value: int) -> int:  # type: ignore[override]
+        return self.get_rpm_percent_from_packet(data, prev_value)
