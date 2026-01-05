@@ -2,7 +2,7 @@
 Enable RPM LED indicator on Logitech G29 steering wheel in Linux.
 
 ## Basic setup
-1. Install Python dependencies `pip install -r requirements.tx`
+1. Install Python dependencies `pip install -r requirements.txt`
 2. Run script `python main.py`
 3. Select game from dropdown menu and click Start
 
@@ -38,3 +38,7 @@ Enable RPM LED indicator on Logitech G29 steering wheel in Linux.
 2. Set Shared Memory to NO
 3. Set UDP Frequency to 4. Lower number updates LEDs faster but increases CPU load
 4. Set UDP Protocol Version to Project Cars 1
+
+## How to run BeamNG.drive (OutGauge)
+1. Enable OutGauge in BeamNG and set UDP port to 20777
+2. (Optional) Set `BEAMNG_MAX_RPM` if your car redline differs (default: 8000)
